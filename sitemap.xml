@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://usineaclips.com/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/"/></url>
+  <url><loc>https://usineaclips.com/fr/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/"/></url>
+  <url><loc>https://usineaclips.com/download</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/telecharger"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/download"/></url>
+  <url><loc>https://usineaclips.com/fr/telecharger</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/download"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/telecharger"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/download"/></url>
+  <url><loc>https://usineaclips.com/privacy-policy</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/privacy-policy"/></url>
+  <url><loc>https://usineaclips.com/fr/confidentialite</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/privacy-policy"/></url>
+  <url><loc>https://usineaclips.com/terms-of-service</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/terms-of-service"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/terms-of-service"/></url>
+  <url><loc>https://usineaclips.com/fr/conditions</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usineaclips.com/terms-of-service"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usineaclips.com/terms-of-service"/></url>
+</urlset>

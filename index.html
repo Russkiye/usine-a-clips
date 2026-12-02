@@ -1,15 +1,384 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home — Usine a Clips</title><link rel="icon" href="icon.png"><style>body{margin:0;background:#0e0e12;color:#e8e8ee;font:16px/1.65 'Segoe UI',Inter,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 24px}header{display:flex;align-items:center;gap:16px;margin-bottom:32px}
-header img{width:64px;height:64px;border-radius:16px}h1{margin:0;font-size:28px}h2{color:#FFE600;font-size:19px;margin-top:32px}
-a{color:#FFE600}nav a{margin-right:18px}footer{margin-top:48px;color:#8a8a99;font-size:14px;border-top:1px solid #26262e;padding-top:16px}
-.carte{background:#17171d;border:1px solid #26262e;border-radius:14px;padding:20px 24px}</style></head><body><main>
-<header><img src="icon.png" alt=""><div><h1>Usine a Clips</h1><div style="color:#8a8a99">by Custom Palace</div></div></header>
-<nav><a href="index.html">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Usine a Clips — Turn your live streams into ready-to-post vertical clips</title>
+<meta name="description" content="Usine a Clips is a Windows app for streamers and creators. It records your Twitch and Kick streams, finds the best moments, edits vertical clips with subtitles in French and English, and sends them to your TikTok drafts.">
+<link rel="canonical" href="https://usineaclips.com/">
+<link rel="alternate" hreflang="en" href="https://usineaclips.com/">
+<link rel="alternate" hreflang="fr" href="https://usineaclips.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://usineaclips.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Usine a Clips">
+<meta property="og:title" content="Usine a Clips — Turn your live streams into ready-to-post vertical clips">
+<meta property="og:description" content="Usine a Clips is a Windows app for streamers and creators. It records your Twitch and Kick streams, finds the best moments, edits vertical clips with subtitles in French and English, and sends them to your TikTok drafts.">
+<meta property="og:url" content="https://usineaclips.com/">
+<meta property="og:image" content="https://usineaclips.com/assets/img/partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icone-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/geist-pixel-circle.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=12021639">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://usineaclips.com/#organisation","name":"Usine a Clips","url":"https://usineaclips.com/","logo":"https://usineaclips.com/assets/img/icone-512.png","email":"iragoloubka@gmail.com"},{"@type":"WebSite","@id":"https://usineaclips.com/#site","url":"https://usineaclips.com/","name":"Usine a Clips","inLanguage":["en","fr"],"publisher":{"@id":"https://usineaclips.com/#organisation"}},{"@type":"SoftwareApplication","@id":"https://usineaclips.com/#appli","name":"Usine a Clips","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","description":"Usine a Clips is a Windows app for streamers and creators. It records your Twitch and Kick streams, finds the best moments, edits vertical clips with subtitles in French and English, and sends them to your TikTok drafts.","url":"https://usineaclips.com/","inLanguage":"en","image":"https://usineaclips.com/assets/img/partage-en.jpg","publisher":{"@id":"https://usineaclips.com/#organisation"},"featureList":["Twitch and Kick stream recording","Highlight detection","Vertical 9:16 editing","Word-by-word subtitles","French and English versions","TikTok drafts upload"]},{"@type":"FAQPage","@id":"https://usineaclips.com/#questions","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does Usine a Clips post on my behalf?","acceptedAnswer":{"@type":"Answer","text":"No. Clips are sent to your TikTok drafts and you publish them yourself in the TikTok app. Automatic sending to your drafts is an optional setting, off by default, that you can turn on and off at any time."}},{"@type":"Question","name":"What content can I use?","acceptedAnswer":{"@type":"Answer","text":"Your own live streams and videos, or content you have the rights or the permission to use. You remain responsible for what you publish and for following the rules of each platform."}},{"@type":"Question","name":"Which platforms does it work with?","acceptedAnswer":{"@type":"Answer","text":"It records Twitch and Kick live streams and cuts YouTube videos. Clips go to your TikTok drafts, and to your YouTube channel as private videos that you publish yourself."}},{"@type":"Question","name":"Is my stream uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Recording, transcription, AI analysis and editing all run on your computer. Only the clips you choose to send leave it, to your own TikTok or YouTube account."}},{"@type":"Question","name":"What do I need?","acceptedAnswer":{"@type":"Answer","text":"A Windows 10 or 11 PC. An NVIDIA graphics card with 8 GB of memory is recommended for the local AI, and about 100 GB of free disk space for recordings."}},{"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"French and English: every clip is produced in both languages."}},{"@type":"Question","name":"Can you make the clips for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. With clips on demand, we run the factory for you and deliver clips that are ready to post. Write to us with your channel and the number of clips you would like each week, and we will send you a quote."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"The app is in early access and we onboard creators one by one. Tell us about your channel and we will send you the details."}},{"@type":"Question","name":"How do I delete my data?","acceptedAnswer":{"@type":"Answer","text":"Disconnect your accounts in the app (this deletes the stored tokens) and delete the app folder. See the Privacy Policy."}}]}]}</script>
+</head>
+<body>
+<header class="entete"><div class="rang">
+  <a class="logo" href="./" aria-label="Usine a Clips"><svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true"><rect width="48" height="48" fill="#FFE600"/><path d="M18.5 14v20L35.5 24z" fill="#0b0b0f"/><path d="M13.5 32.5 33 14.5" stroke="#FFE600" stroke-width="2.4" stroke-linecap="round"/><circle cx="35.6" cy="13.2" r="3.3" fill="#eb2828"/></svg></a>
+  <nav class="menu" aria-label="Main menu"><a href="./#how-it-works">Steps</a><a href="./#features">Features</a><a href="./#tiktok">TikTok</a><a href="./#offers">Offers</a><a href="./#faq">FAQ</a></nav>
+  <a class="pastille-sombre" href="download">Early access</a>
+  <a class="pastille-sombre ronde" href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Menu"><i></i><i></i><i></i></button>
+</div></header>
+<div class="voile-menu" id="menu-mobile" hidden><nav class="feuille" aria-label="Main menu"><a href="./#how-it-works">Steps</a><a href="./#features">Features</a><a href="./#tiktok">TikTok</a><a href="./#offers">Offers</a><a href="./#faq">FAQ</a><a class="plein" href="download">Early access</a><a href="fr/" lang="fr" hreflang="fr">Français</a></nav></div>
 
-<div class="carte"><p><b>Usine a Clips</b> is a desktop tool that helps a creator turn the highlights of gaming live streams
-into short vertical videos: automatic subtitles, vertical framing and a ready-to-use caption.</p>
-<p>When the creator connects their TikTok account, the tool can send a finished video to <b>their own TikTok account as a draft</b>.
-Nothing is ever posted automatically: the creator reviews every video and publishes it themselves in the TikTok app.</p>
-<p>The tool runs entirely on the creator's own computer. It is not a public service and does not collect data from other people.</p></div>
-<footer>Contact: <a href="mailto:iragoloubka@gmail.com">iragoloubka@gmail.com</a> · Last updated: November 18, 2026</footer></main></body></html>
+<main>
+<div class="hero">
+  <div class="fond couloir" aria-hidden="true"><img src="assets/img/couloir.webp" width="1600" height="900" alt="" fetchpriority="high"><video muted loop playsinline preload="none" data-webm="assets/video/couloir.webm" data-mp4="assets/video/couloir.mp4" data-petit="assets/video/couloir-720.mp4"></video></div>
+  <div class="hero-centre">
+    <div class="confiance anim" style="--d:.05s">
+      <span class="rond"><span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#eb2828"/></svg></span></span><span class="rond"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" fill="currentColor"/></svg></span></span><span class="rond"><span><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="1.5" width="9" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></span>
+      <span class="mot">Early access · Windows 10 / 11</span>
+    </div>
+    <p class="titre-points"><span>Streams in.</span><span>Clips out.</span></p>
+    <h1 class="accroche anim" style="--d:.28s">Usine a Clips records your Twitch and Kick streams, finds the highlights and turns them into subtitled vertical clips, ready for TikTok.</h1>
+    <a class="btn btn-blanc anim" style="--d:.4s" href="download">Request early access</a>
+  </div>
+  <div class="stats">
+    <div class="stat anim" style="--d:0.50s"><span class="signe">&gt;</span><span class="valeur" data-compte="20" data-suffixe=" s">20 s</span><span class="libelle">To spot your live</span></div>
+    <div class="stat anim" style="--d:0.58s"><span class="signe">%</span><span class="valeur" data-compte="100" data-suffixe="%">100%</span><span class="libelle">Edited on your own PC</span></div>
+    <div class="stat anim" style="--d:0.66s"><span class="signe">*</span><span class="valeur" data-compte="24" data-suffixe="/7">24/7</span><span class="libelle">Automatic recording</span></div>
+    <div class="stat anim" style="--d:0.74s"><span class="signe">#</span><span class="valeur" data-compte="2" data-suffixe=" languages">2 languages</span><span class="libelle">French and English</span></div>
+  </div>
+</div>
+
+<div class="bande" aria-hidden="true"><div class="defile">
+  <span class="plein">Record</span><i></i><span>Detect</span><i></i><span class="plein">Edit</span><i></i><span>Subtitle</span><i></i><span class="plein">Translate</span><i></i><span>Select</span><i></i><span class="plein">Send</span><i></i><span>Record</span><i></i><span class="plein">Detect</span><i></i><span>Edit</span><i></i><span class="plein">Subtitle</span><i></i><span>Translate</span><i></i><span class="plein">Select</span><i></i><span>Send</span><i></i>
+  <span class="plein">Record</span><i></i><span>Detect</span><i></i><span class="plein">Edit</span><i></i><span>Subtitle</span><i></i><span class="plein">Translate</span><i></i><span>Select</span><i></i><span class="plein">Send</span><i></i><span>Record</span><i></i><span class="plein">Detect</span><i></i><span>Edit</span><i></i><span class="plein">Subtitle</span><i></i><span>Translate</span><i></i><span class="plein">Select</span><i></i><span>Send</span><i></i>
+</div></div>
+
+<section id="how-it-works"><div class="conteneur">
+  <div class="titre-section reveal"><span class="surtitre">How it works</span>
+    <h2>From a 4-hour stream to a handful of great clips, <em>without editing for hours.</em></h2>
+    <p>Usine a Clips does the repetitive work. You keep the last word on what gets published.</p></div>
+  <ol class="chaine">
+    <li class="etape reveal"><span class="code">01</span>
+      <h3>Add your channels</h3>
+      <p>Your Twitch or Kick channel, or your YouTube videos. The app notices when you go live and records in original quality.</p></li>
+    <li class="etape reveal" style="--d:.08s"><span class="code">02</span>
+      <h3>It finds the highlights</h3>
+      <p>Chat spikes, laughter and sound peaks, then an AI that runs on your own computer rates each moment out of 10.</p></li>
+    <li class="etape reveal" style="--d:.16s"><span class="code">03</span>
+      <h3>It edits the clips</h3>
+      <p>Vertical 9:16 framing with your webcam and your game, a hook title, word-by-word subtitles, a caption and an English version.</p></li>
+    <li class="etape reveal" style="--d:.24s"><span class="code">04</span>
+      <h3>You choose and send</h3>
+      <p>Review each clip in the dashboard, send it to your TikTok drafts in one click, then publish it yourself in the TikTok app.</p></li>
+  </ol>
+  <div class="tapis reveal" aria-hidden="true"></div>
+</div></section>
+
+<section id="result"><div class="conteneur">
+  <div class="titre-section centre reveal"><span class="surtitre">The result</span>
+    <h2>Every clip leaves the factory <em>ready to post.</em></h2>
+    <p>The same finish on every clip, in two languages. Switch the language or pick another scene: the preview plays live.</p></div>
+  <div class="demo" id="demo" data-langue="en">
+    <ul class="notes gauche reveal">
+      <li><b>A hook at the top</b><span>A short title card written from what is actually said and shown in the moment.</span></li>
+      <li><b>Webcam + gameplay</b><span>Your face on top, the action below, reframed automatically for a 9:16 screen.</span></li>
+      <li><b>Word-by-word subtitles</b><span>Each spoken word lights up in yellow as it is said, and spelling is checked.</span></li>
+    </ul>
+    <div class="telephone reveal"><div class="ecran">
+      <video class="clip-video" muted playsinline preload="none" width="540" height="960" poster="assets/img/clip-boss-en.webp" aria-label="Demo clip in the Usine format"></video>
+    </div></div>
+    <ul class="notes droite reveal">
+      <li><b>French &amp; English</b><span>Every clip comes out in both languages: subtitles, title and caption.</span></li>
+      <li><b>Credit, discreetly</b><span>The channel stays on screen, small and clean, so viewers can find the full stream.</span></li>
+      <li><b>Two formats</b><span>Over one minute for TikTok, under one minute for YouTube Shorts.</span></li>
+    </ul>
+  </div>
+  <div class="demo-choix reveal">
+    <div class="bascule" role="group" aria-label="Clip language">
+      <button type="button" data-langue="en" aria-pressed="true">English</button><button type="button" data-langue="fr" aria-pressed="false">Français</button>
+    </div>
+    <div class="vignettes" role="group" aria-label="Scene">
+      <button type="button" data-clip="0" aria-pressed="true" aria-label="Clip 1: the boss"><img src="assets/img/vignette-boss.webp" width="240" height="300" alt="" loading="lazy"></button>
+      <button type="button" data-clip="1" aria-pressed="false" aria-label="Clip 2: the view"><img src="assets/img/vignette-vue.webp" width="240" height="300" alt="" loading="lazy"></button>
+      <button type="button" data-clip="2" aria-pressed="false" aria-label="Clip 3: the launch"><img src="assets/img/vignette-decollage.webp" width="240" height="300" alt="" loading="lazy"></button>
+    </div>
+    <small>Demo clips in the real Usine format. Game footage: the open movies “Charge”, “Spring” and “Wing It!”, © Blender Foundation (CC BY 4.0). Your clips use your own stream.</small>
+  </div>
+</div></section>
+
+<section id="dashboard"><div class="conteneur">
+  <div class="titre-section reveal"><span class="surtitre">The dashboard</span>
+    <h2>One screen to <em>run the whole factory.</em></h2>
+    <p>See who is live, what is recording and which clips are ready. From your PC, or from your phone on your home network.</p></div>
+  <div class="fenetre reveal">
+    <div class="barre" aria-hidden="true"><i></i><i></i><i></i><span>Usine a Clips</span></div>
+    <div class="corps">
+      <div class="cote" role="tablist" aria-label="Dashboard pages" aria-orientation="vertical">
+        <button type="button" role="tab" id="o-chaines" aria-controls="p-chaines" aria-selected="true">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M4.5 4.5a8 8 0 0 0 0 11M15.5 4.5a8 8 0 0 1 0 11"/></svg>Channels</button>
+        <button type="button" role="tab" id="o-soir" aria-controls="p-soir" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L2.5 8l5.2-.7z"/></svg>Tonight's picks</button>
+        <button type="button" role="tab" id="o-poster" aria-controls="p-poster" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M9 14.5h2"/></svg>Ready to post</button>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="7" r="3"/><path d="M4 17a6 6 0 0 1 12 0"/></svg>Accounts</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/><circle cx="8" cy="6" r="1.6" fill="#101015"/><circle cx="13" cy="10" r="1.6" fill="#101015"/><circle cx="7" cy="14" r="1.6" fill="#101015"/></svg>Settings</span>
+        <span class="pied-cote">Local AI · <b>running</b><br>Disk · 412 GB free</span>
+      </div>
+
+      <div class="panneau" id="p-chaines" role="tabpanel" aria-labelledby="o-chaines">
+        <h3>Channels <span class="etiq jaune">2 / 2 recordings</span></h3>
+        <p>Recording starts by itself when a channel goes live. The REC button forces or stops any stream.</p>
+        <div class="ligne-chaine direct"><span class="avatar">Y</span>
+          <div class="grandit"><div class="nom">YourChannel <span class="etiq twitch">Twitch</span><span class="etiq rouge"><span class="point"></span>LIVE</span></div>
+            <div class="info">12,480 viewers · recording <span data-chrono="6130">01:42:10</span></div></div>
+          <span class="faux-btn rec">■ Stop</span></div>
+        <div class="ligne-chaine direct"><span class="avatar b">D</span>
+          <div class="grandit"><div class="nom">DuoPartner <span class="etiq kick">Kick</span><span class="etiq rouge"><span class="point"></span>LIVE</span></div>
+            <div class="info">3,150 viewers · recording <span data-chrono="1124">00:18:44</span></div></div>
+          <span class="faux-btn rec">■ Stop</span></div>
+        <div class="ligne-chaine"><span class="avatar c">F</span>
+          <div class="grandit"><div class="nom">FriendStream <span class="etiq twitch">Twitch</span><span class="etiq jaune">Live · waiting for a free slot</span></div>
+            <div class="info">860 viewers</div></div>
+          <span class="faux-btn">● REC</span></div>
+        <div class="ligne-chaine"><span class="avatar" style="background:#2a2a35;color:#8d8d9a">N</span>
+          <div class="grandit"><div class="nom">NightOwl <span class="etiq kick">Kick</span><span class="etiq gris">Offline</span></div>
+            <div class="info">Last live yesterday · 3 h 52 recorded</div></div>
+          <span class="faux-btn">Auto</span></div>
+      </div>
+
+      <div class="panneau" id="p-soir" role="tabpanel" aria-labelledby="o-soir" hidden>
+        <h3>Tonight's picks <span class="etiq vert">4 kept</span></h3>
+        <p>Every evening the app keeps the strongest moments of the day and drops the rest.</p>
+        <div class="moment"><span class="heure">01:12:44</span>
+          <div><div class="quoi">The hardest boss in the game</div>
+            <div class="signes"><span class="etiq gris">chat spike</span><span class="etiq gris">laughter</span></div></div>
+          <span class="note" style="--n:90%"><i></i>9/10</span></div>
+        <div class="moment"><span class="heure">02:03:10</span>
+          <div><div class="quoi">The launch does not go as planned</div>
+            <div class="signes"><span class="etiq gris">sound peak</span><span class="etiq gris">chat spike</span></div></div>
+          <span class="note" style="--n:90%"><i></i>9/10</span></div>
+        <div class="moment"><span class="heure">00:47:31</span>
+          <div><div class="quoi">This view after 40 hours of play</div>
+            <div class="signes"><span class="etiq gris">laughter</span></div></div>
+          <span class="note" style="--n:80%"><i></i>8/10</span></div>
+        <div class="moment"><span class="heure">03:20:05</span>
+          <div><div class="quoi">Total panic in the cockpit</div>
+            <div class="signes"><span class="etiq gris">chat spike</span></div></div>
+          <span class="note" style="--n:70%"><i></i>7/10</span></div>
+        <div class="moment ecarte"><span class="heure">01:55:12</span>
+          <div><div class="quoi">Small talk during a loading screen</div>
+            <div class="signes"><span class="etiq gris">dropped</span></div></div>
+          <span class="note" style="--n:40%"><i></i>4/10</span></div>
+      </div>
+
+      <div class="panneau" id="p-poster" role="tabpanel" aria-labelledby="o-poster" hidden>
+        <h3>Ready to post <span class="etiq jaune">3 clips</span></h3>
+        <p>Each clip in French and English, with its caption. You decide what goes to your TikTok drafts.</p>
+        <div class="clips">
+          <div class="clip"><div class="vue"><img src="assets/img/apercu-boss.webp" width="540" height="440" alt="" loading="lazy" decoding="async">
+            <span class="langues"><span class="etiq jaune">FR</span><span class="etiq jaune">EN</span></span><span class="duree">1:04</span></div>
+            <div class="texte"><b>The hardest boss in the game</b><span class="faux-btn plein">Send to my TikTok drafts</span></div></div>
+          <div class="clip"><div class="vue"><img src="assets/img/apercu-vue.webp" width="540" height="440" alt="" loading="lazy" decoding="async">
+            <span class="langues"><span class="etiq jaune">FR</span><span class="etiq jaune">EN</span></span><span class="duree">1:12</span></div>
+            <div class="texte"><b>This view after 40 hours of play</b><span class="faux-btn ok">✓ In your drafts</span></div></div>
+          <div class="clip"><div class="vue"><img src="assets/img/apercu-decollage.webp" width="540" height="440" alt="" loading="lazy" decoding="async">
+            <span class="langues"><span class="etiq jaune">FR</span><span class="etiq jaune">EN</span></span><span class="duree">1:08</span></div>
+            <div class="texte"><b>The launch does not go as planned</b><span class="faux-btn plein">Send to my TikTok drafts</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="legende-maquette">Interface preview with sample data.</p>
+</div></section>
+
+<section id="features"><div class="conteneur">
+  <div class="titre-section reveal"><span class="surtitre">Features</span>
+    <h2>Everything a clipping team does, <em>on your PC.</em></h2>
+    <p>One app from the live stream to the finished clip. No timeline, no export settings, no copy-pasting captions.</p></div>
+  <div class="bento">
+    <div class="case reveal"><span class="code">REC</span>
+      <h3>Automatic recording</h3>
+      <p>Your Twitch and Kick streams are recorded in original quality the moment you go live. Follow several channels with
+        priorities, and force or stop any recording with one REC button.</p>
+      <ul><li>Twitch</li><li>Kick</li><li>Priorities</li><li>REC button</li></ul></div>
+    <div class="case reveal" style="--d:.08s"><span class="code">9/10</span>
+      <h3>Highlight detection</h3>
+      <p>Chat activity, laughter, sound peaks and the transcript: the moments that made your audience react are found and rated.</p></div>
+    <div class="case reveal"><span class="code">9:16</span>
+      <h3>Pro vertical editing</h3>
+      <p>Webcam on top, gameplay below, automatic face framing, a bold hook and a clean credit.</p></div>
+    <div class="case reveal" style="--d:.08s"><span class="code">Aa</span>
+      <h3>Word-by-word subtitles</h3>
+      <p>Animated subtitles with the spoken word highlighted, and spelling checked before export.</p></div>
+    <div class="case reveal" style="--d:.16s"><span class="code">FR+EN</span>
+      <h3>French &amp; English</h3>
+      <p>Every clip comes in two versions, with translated subtitles, hook and caption, to reach a second audience.</p></div>
+    <div class="case reveal"><span class="code">TOP</span>
+      <h3>Only the best of the day</h3>
+      <p>Every evening the app keeps your strongest moments instead of flooding you with average clips. You can still rescue a
+        moment it left out.</p></div>
+    <div class="case reveal" style="--d:.08s"><span class="code">URL</span>
+      <h3>Long videos too</h3>
+      <p>Give it a YouTube video or a replay: it is cut into clips the same way. For tutorials, one tip becomes one clip.</p></div>
+    <div class="case reveal"><span class="code">#tag</span>
+      <h3>Captions &amp; hashtags</h3>
+      <p>Each clip comes with its caption and hashtags in both languages, ready to copy.</p></div>
+    <div class="case reveal" style="--d:.08s"><span class="code">MIX</span>
+      <h3>Long-form best-ofs</h3>
+      <p>At the end of the day, a longer montage per streamer with the best parts in order.</p></div>
+    <div class="case reveal" style="--d:.16s"><span class="code">Wi-Fi</span>
+      <h3>Dashboard on your phone</h3>
+      <p>Check what is recording, preview your clips and send them from your phone, on your home network.</p></div>
+    <div class="case reveal"><span class="code">GPU</span>
+      <h3>AI on your own machine</h3>
+      <p>Transcription and analysis run on your graphics card. Your streams are not uploaded to a cloud.</p></div>
+    <div class="case reveal" style="--d:.08s"><span class="code">||</span>
+      <h3>You stay at the controls</h3>
+      <p>Pause everything in one click, choose how many streams record at once, and let the app free disk space by itself.
+        Clips you already posted are tidied away.</p>
+      <ul><li>Pause</li><li>Recording slots</li><li>Automatic clean-up</li></ul></div>
+  </div>
+</div></section>
+
+<section id="tiktok"><div class="conteneur bandeau">
+  <div class="reveal">
+    <span class="surtitre">TikTok integration</span>
+    <h2>Your clips land in your TikTok drafts. <em>You post them.</em></h2>
+    <p style="color:var(--texte2)">Usine a Clips uses the official TikTok for Developers tools (Login Kit and the Content Posting
+      API) so that each creator can connect their own TikTok account.</p>
+    <ul class="liste">
+      <li><span><b>You stay in control.</b> A clip is sent only when you click and confirm, or at times you set yourself in an optional
+        schedule that is off by default.</span></li>
+      <li><span><b>Drafts, not posts.</b> Clips arrive in your TikTok inbox as drafts. You add music if you want, then publish in the app.</span></li>
+      <li><span><b>Your account stays yours.</b> We only read your public profile (name and avatar) to show which account is connected.
+        Access tokens are stored on your computer only.</span></li>
+      <li><span><b>Disconnect anytime</b> from the app, or from TikTok in Settings › Security › Manage app permissions.</span></li>
+    </ul>
+  </div>
+  <div class="encadre reveal" style="--d:.1s">
+    <div class="etape-tiktok"><span class="pastille">1</span><p><b>Connect TikTok</b> in the Accounts page. The official TikTok
+      authorization page opens; you log in and accept.</p></div>
+    <div class="etape-tiktok"><span class="pastille">2</span><p><b>Pick a clip</b> in “Ready to post” and click “Send to my TikTok drafts”.
+      A confirmation shows the video and its caption.</p></div>
+    <div class="etape-tiktok"><span class="pastille">3</span><p><b>Confirm.</b> The video is uploaded to your TikTok inbox and the app
+      shows its status.</p></div>
+    <div class="etape-tiktok"><span class="pastille">4</span><p><b>Open TikTok</b>, review the draft and publish it yourself.</p></div>
+  </div>
+</div></section>
+
+<section id="privacy"><div class="conteneur bandeau">
+  <div class="zero reveal">
+    <span class="pts">0</span>
+    <p>videos sent to our servers. Recording, AI and editing all happen on your PC.</p>
+  </div>
+  <div class="reveal" style="--d:.1s">
+    <span class="surtitre">Privacy first</span>
+    <h2>Your streams never leave <em>your computer.</em></h2>
+    <ul class="liste">
+      <li><span><b>Local recording and editing.</b> Videos, transcriptions and AI analysis stay on your PC.</span></li>
+      <li><span><b>No cloud account.</b> Nothing is uploaded except the clips you choose to send to your own TikTok or YouTube account.</span></li>
+      <li><span><b>No tracking.</b> No advertising, no analytics, no selling or sharing of data. Read our <a href="privacy-policy">Privacy Policy</a>.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="offers"><div class="conteneur">
+  <div class="titre-section centre reveal"><span class="surtitre">Two ways to get your clips</span>
+    <h2>Run the factory yourself, <em>or let us run it for you.</em></h2></div>
+  <div class="offres">
+    <div class="offre reveal">
+      <span class="type">The app · early access</span>
+      <h3>Usine a Clips on your PC</h3>
+      <p>Install it on your Windows computer and let it work while you stream.</p>
+      <ul class="liste">
+        <li><span><b>Records and clips day and night</b> on your own machine.</span></li>
+        <li><span><b>Your accounts, your files, your rules.</b> Nothing leaves your PC without you.</span></li>
+        <li><span><b>We set it up with you</b> on your channels, and stay available for your first clips.</span></li>
+      </ul>
+      <a class="btn btn-jaune" href="download">Request early access</a></div>
+    <div class="offre vedette reveal" style="--d:.1s">
+      <span class="type">Clips on demand · new</span>
+      <h3>We run the factory for you</h3>
+      <p>No install, no powerful PC needed. Tell us which of your streams or videos to clip.</p>
+      <ul class="liste">
+        <li><span><b>Your streams and videos, clipped</b> by our factory and checked by a human.</span></li>
+        <li><span><b>Delivered in French and English</b> with captions and hashtags.</span></li>
+        <li><span><b>You approve and post</b> from your own accounts.</span></li>
+      </ul>
+      <a class="btn" href="mailto:iragoloubka@gmail.com?subject=Clips%20on%20demand%20-%20Usine%20a%20Clips&amp;body=My%20channel%20(Twitch%2C%20Kick%20or%20YouTube)%3A%20%0AHow%20many%20clips%20I%20would%20like%20per%20week%3A%20%0ALanguages%20(French%2C%20English%2C%20both)%3A%20">Ask for a quote</a></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="conteneur">
+  <div class="titre-section centre reveal"><span class="surtitre">FAQ</span><h2>Questions creators ask us</h2></div>
+  <div class="faq reveal">
+  <details><summary>Does Usine a Clips post on my behalf?</summary>
+    <p>No. Clips are sent to your TikTok drafts and you publish them yourself in the TikTok app. Automatic sending to your drafts is an
+      optional setting, off by default, that you can turn on and off at any time.</p></details>
+  <details><summary>What content can I use?</summary>
+    <p>Your own live streams and videos, or content you have the rights or the permission to use. You remain responsible for what you
+      publish and for following the rules of each platform.</p></details>
+  <details><summary>Which platforms does it work with?</summary>
+    <p>It records Twitch and Kick live streams and cuts YouTube videos. Clips go to your TikTok drafts, and to your YouTube channel as
+      private videos that you publish yourself.</p></details>
+  <details><summary>Is my stream uploaded to a server?</summary>
+    <p>No. Recording, transcription, AI analysis and editing all run on your computer. Only the clips you choose to send leave it, to
+      your own TikTok or YouTube account.</p></details>
+  <details><summary>What do I need?</summary>
+    <p>A Windows 10 or 11 PC. An NVIDIA graphics card with 8 GB of memory is recommended for the local AI, and about 100 GB of free disk
+      space for recordings.</p></details>
+  <details><summary>Which languages are supported?</summary>
+    <p>French and English: every clip is produced in both languages.</p></details>
+  <details><summary>Can you make the clips for me?</summary>
+    <p>Yes. With clips on demand, we run the factory for you and deliver clips that are ready to post. Write to us with your channel and
+      the number of clips you would like each week, and we will send you a quote.</p></details>
+  <details><summary>How much does it cost?</summary>
+    <p>The app is in early access and we onboard creators one by one. Tell us about your channel and we will send you the details.</p></details>
+  <details><summary>How do I delete my data?</summary>
+    <p>Disconnect your accounts in the app (this deletes the stored tokens) and delete the app folder. See the
+      <a href="privacy-policy">Privacy Policy</a>.</p></details>
+  </div>
+</div></section>
+
+<section class="appel"><div class="conteneur"><div class="final reveal">
+  <h2>Post more. Edit less.</h2>
+  <p>Join the early access: we set up Usine a Clips with you, on your own computer, for your channels.</p>
+  <div class="actions">
+    <a class="btn btn-noir" href="download">Request early access</a>
+    <a class="btn" href="#offers">Clips on demand</a>
+  </div>
+  <img src="assets/img/figure.webp" width="689" height="1000" alt="" loading="lazy" decoding="async">
+</div></div></section>
+</main>
+
+<script type="application/json" id="donnees">
+{
+  "clips": [{"fr": "assets/video/clip-boss-fr.mp4", "en": "assets/video/clip-boss-en.mp4", "affiche_fr": "assets/img/clip-boss-fr.webp", "affiche_en": "assets/img/clip-boss-en.webp"}, {"fr": "assets/video/clip-vue-fr.mp4", "en": "assets/video/clip-vue-en.mp4", "affiche_fr": "assets/img/clip-vue-fr.webp", "affiche_en": "assets/img/clip-vue-en.webp"}, {"fr": "assets/video/clip-decollage-fr.mp4", "en": "assets/video/clip-decollage-en.mp4", "affiche_fr": "assets/img/clip-decollage-fr.webp", "affiche_en": "assets/img/clip-decollage-en.webp"}]
+}
+</script>
+
+<footer class="pied"><div class="conteneur">
+  <div class="colonnes">
+    <div><a class="marque" href="./"><span style="display:block;width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none"><svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden="true"><rect width="48" height="48" fill="#FFE600"/><path d="M18.5 14v20L35.5 24z" fill="#0b0b0f"/><path d="M13.5 32.5 33 14.5" stroke="#FFE600" stroke-width="2.4" stroke-linecap="round"/><circle cx="35.6" cy="13.2" r="3.3" fill="#eb2828"/></svg></span>Usine a Clips</a><p>The clip factory for streamers: your live streams turned into vertical clips that are ready to post.</p></div>
+    <div><h4>Product</h4><nav><a href="./#how-it-works">How it works</a><a href="./#features">Features</a><a href="./#offers">Offers</a><a href="download">Download</a></nav></div>
+    <div><h4>Legal</h4><nav><a href="privacy-policy">Privacy Policy</a><a href="terms-of-service">Terms of Service</a></nav></div>
+    <div><h4>Contact</h4><nav><a href="mailto:iragoloubka@gmail.com">Write to us</a><a href="fr/" lang="fr" hreflang="fr">Français</a></nav></div>
+  </div>
+  <div class="bas"><span>© 2026 Usine a Clips · by Custom Palace</span><span>Usine a Clips is an independent product. TikTok, Twitch, Kick and YouTube are trademarks of their respective owners and do not sponsor or endorse this product.</span><span>Demo clips: footage from the open movies Charge, Spring, Wing It! and Sprite Fright, © <a href="https://studio.blender.org/films/" rel="noopener">Blender Foundation</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, cropped and dressed by us.</span></div>
+</div></footer>
+<script src="assets/js/app.js?v=12021639" defer></script>
+</body>
+</html>

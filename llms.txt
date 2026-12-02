@@ -1,0 +1,19 @@
+# Usine a Clips
+
+> Usine a Clips is a Windows desktop app for streamers and video creators. It records their own Twitch and Kick live streams (and cuts
+> YouTube videos), finds the best moments, edits vertical 9:16 clips with word-by-word subtitles in French and English, and sends
+> the clips the creator chooses to their own TikTok drafts. Nothing is posted without the creator.
+
+- Platform: Windows 10 and 11. Recording, transcription, AI analysis and editing run on the creator's own computer.
+- Sources: Twitch and Kick live streams, YouTube videos and replays.
+- Output: vertical clips (over one minute for TikTok, under one minute for YouTube Shorts), captions and hashtags, in French and English.
+- TikTok: official Login Kit and Content Posting API; clips arrive as drafts in the creator's TikTok inbox.
+- Availability: early access, by request. A done-for-you "clips on demand" service is also offered, on quote.
+- Publisher: Custom Palace. Contact: iragoloubka@gmail.com
+
+## Pages
+- [Home (English)](https://usineaclips.com/): product overview, features, TikTok integration, FAQ
+- [Accueil (français)](https://usineaclips.com/fr/)
+- [Download and system requirements](https://usineaclips.com/download)
+- [Privacy Policy](https://usineaclips.com/privacy-policy)
+- [Terms of Service](https://usineaclips.com/terms-of-service)

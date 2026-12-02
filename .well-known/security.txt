@@ -1,0 +1,4 @@
+Contact: mailto:iragoloubka@gmail.com
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://usineaclips.com/.well-known/security.txt
