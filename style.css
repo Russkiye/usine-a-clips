@@ -210,7 +210,8 @@ h3 { font: 600 19px/1.25 var(--police); letter-spacing: -.02em; }
 .bascule { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--pastille); }
 .bascule button { border: 0; background: none; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px; color: #c8c8c8; cursor: pointer; transition: background .2s, color .2s; }
 .bascule button[aria-pressed="true"] { background: #fff; color: #000; }
-.vignettes { display: flex; gap: 10px; }
+.vignettes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 100%; }
+@media (max-width: 600px) { .vignettes { max-width: 246px; } }   /* sur telephone : deux rangs de quatre */
 .vignettes button { padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; width: 54px; height: 68px; cursor: pointer; background: #000; opacity: .55;
   transition: opacity .2s, border-color .2s, transform .2s var(--doux); }
 .vignettes button:hover { opacity: 1; transform: translateY(-2px); }
