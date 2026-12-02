@@ -2,8 +2,13 @@
 (() => {
   'use strict';
   if (top !== self) { try { top.location = self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }   // jamais dans le cadre d'un autre site
+  // toujours en https : si la page arrive en http et que le https du site répond (certificat en place), on y passe ; sinon on reste, sans rien casser
+  if (location.protocol === 'http:' && (location.hostname === 'usineaclips.com' || location.hostname === 'www.usineaclips.com') && window.fetch) {
+    fetch('https://' + location.host + '/robots.txt', { mode: 'no-cors', cache: 'no-store' })
+      .then(() => location.replace('https://' + location.host + location.pathname + location.search + location.hash)).catch(() => {});
+  }
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const econome = !!(navigator.connection && navigator.connection.saveData);
+  const econome =!!(navigator.connection && navigator.connection.saveData);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const donnees = (() => { try { return JSON.parse($('#donnees').textContent); } catch (e) { return {}; } })();
@@ -171,17 +176,19 @@
       clip.poster = c['affiche_' + langue];
       boutons();
       if (calme || econome || !enVue) return;       // sans animation ou hors de l'écran : l'image fixe suffit
-      clip.src = c[langue];
+      if (clip.getAttribute('src') !== c[langue]) clip.src = c[langue];   // même clip : on reprend là où il s'était arrêté
       lire();
     };
     clip.addEventListener('ended', () => { n = (n + 1) % donnees.clips.length; charger(); });
-    bLangue.forEach((b) => b.addEventListener('click', () => { langue = b.dataset.langue; charger(); }));
-    bClip.forEach((b) => b.addEventListener('click', () => { n = +b.dataset.clip; charger(); }));
+    // sur téléphone les boutons sont plus bas que l'écran de démonstration : on y ramène la page pour voir le résultat du choix
+    const montrer = () => { if (!enVue) clip.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); };
+    bLangue.forEach((b) => b.addEventListener('click', () => { langue = b.dataset.langue; charger(); montrer(); }));
+    bClip.forEach((b) => b.addEventListener('click', () => { n = +b.dataset.clip; charger(); montrer(); }));
     boutons();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((es) => {
         const vu = es[0].isIntersecting;
-        if (vu && !enVue) { enVue = true; if (!clip.getAttribute('src')) charger(); else lire(); }
+        if (vu && !enVue) { enVue = true; charger(); }   // au retour à l'écran : le clip choisi entre-temps, sinon la suite de celui en cours
         if (!vu && enVue) { enVue = false; clip.pause(); }
       }, { threshold: 0.25 }).observe(clip);
     } else { enVue = true; charger(); }
