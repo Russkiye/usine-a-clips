@@ -50,19 +50,37 @@
   /* 3. vidéo de fond : l'image fixe s'affiche d'abord, la vidéo arrive quand la page est chargée */
   const video = $('.fond video');
   if (video && !calme && !econome) {
+    const peutWebm = video.canPlayType('video/webm; codecs="vp9"');
+    const lent = !!(navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
+    // Une version par écran, pour que chacun ne télécharge que la sienne :
+    //   téléphone tenu debout : la bande centrale de la vidéo, en 810 × 1440 (c'est ce qu'il en montre) ;
+    //   petit écran couché : 720p ; grand écran (au moins 2200 points réels de large, connexion correcte) : 1440p ;
+    //   ordinateur et tablette : 1080p.
+    const choisir = () => {
+      const d = video.dataset, l = innerWidth, h = innerHeight;
+      const moyenne = (peutWebm && d.webm) ? d.webm : d.mp4;
+      if (l <= 600 && h > l) return d.portrait || d.petit || moyenne;
+      if (l <= 820 && h <= l && d.petit) return d.petit;
+      if (!lent && l >= 1500 && l * (window.devicePixelRatio || 1) >= 2200 && d.grandWebm && d.grandMp4) return peutWebm ? d.grandWebm : d.grandMp4;
+      return moyenne;
+    };
+    let choisie = '';
     const lancer = () => {
-      const peutWebm = video.canPlayType('video/webm; codecs="vp9"');
-      const d = video.dataset;
-      const lent = !!(navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
-      // grand écran (au moins 2200 points réels de large) et connexion correcte : version 1440p
-      const grand = !lent && innerWidth >= 1500 && innerWidth * (window.devicePixelRatio || 1) >= 2200 && d.grandWebm && d.grandMp4;
-      if (innerWidth <= 820 && d.petit) video.src = d.petit;                                  // téléphone : version 720p
-      else if (grand) video.src = peutWebm ? d.grandWebm : d.grandMp4;
-      else video.src = (peutWebm && d.webm) ? d.webm : d.mp4;                                 // ordinateur : version 1080p
-      video.addEventListener('canplay', () => { video.classList.add('joue'); const p = video.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
+      const adresse = choisir();
+      if (!adresse || adresse === choisie) return;
+      choisie = adresse;
+      video.classList.remove('joue');                       // l'image fixe reste visible pendant le changement
+      video.addEventListener('canplay', () => {
+        video.classList.add('joue');
+        if (video.getBoundingClientRect().bottom > 0) { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+      }, { once: true });
+      video.src = adresse;
       video.load();
     };
     if (document.readyState === 'complete') lancer(); else addEventListener('load', lancer);
+    // téléphone tourné ou fenêtre redimensionnée : on ne recharge que si l'écran change de catégorie
+    let attente = 0;
+    addEventListener('resize', () => { clearTimeout(attente); attente = setTimeout(() => { if (choisie) lancer(); }, 500); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((es) => {
         if (!video.classList.contains('joue')) return;
