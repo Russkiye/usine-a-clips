@@ -315,6 +315,19 @@ h3 { font: 600 19px/1.25 var(--police); letter-spacing: -.02em; }
 .offre > p { color: var(--texte2); }
 .offre .liste { margin: 22px 0 28px; }
 .offre .btn { margin-top: auto; align-self: flex-start; }
+.tarifs { display: grid; gap: 10px; margin-top: auto; }
+.tarif { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border-radius: 18px;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--bord2); color: inherit; text-decoration: none; transition: border-color .2s, background .2s, transform .2s var(--doux); }
+.tarif:hover { border-color: rgba(255, 230, 0, .6); background: rgba(255, 230, 0, .06); transform: translateY(-1px); }
+.tarif.vedette { border-color: rgba(255, 230, 0, .45); }
+.tarif .quoi b { display: block; font-size: 16px; letter-spacing: -.01em; }
+.tarif .quoi small { color: var(--texte3); font-size: 13px; }
+.tarif .prix { font: 400 22px/1 var(--points); color: var(--jaune); white-space: nowrap; }
+.tarif .prix small { font: 400 13px/1 var(--police); color: var(--texte3); margin-left: 3px; }
+.tarif .btn { margin: 0; padding: 9px 16px; font-size: 14px; }
+.tarifs-note { margin-top: 14px; color: var(--texte3); font-size: 13px; }
+.tarifs-note a { color: var(--texte2); }
+@media (max-width: 480px) { .tarif { grid-template-columns: minmax(0, 1fr) auto; } .tarif .btn { grid-column: 1 / -1; text-align: center; } }
 
 /* questions */
 .faq { max-width: 860px; margin: 0 auto; }
