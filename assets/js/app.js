@@ -52,8 +52,13 @@
   if (video && !calme && !econome) {
     const lancer = () => {
       const peutWebm = video.canPlayType('video/webm; codecs="vp9"');
-      if (innerWidth <= 820 && video.dataset.petit) video.src = video.dataset.petit;          // téléphone : version 720p
-      else video.src = (peutWebm && video.dataset.webm) ? video.dataset.webm : video.dataset.mp4;
+      const d = video.dataset;
+      const lent = !!(navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
+      // grand écran (au moins 2200 points réels de large) et connexion correcte : version 1440p
+      const grand = !lent && innerWidth >= 1500 && innerWidth * (window.devicePixelRatio || 1) >= 2200 && d.grandWebm && d.grandMp4;
+      if (innerWidth <= 820 && d.petit) video.src = d.petit;                                  // téléphone : version 720p
+      else if (grand) video.src = peutWebm ? d.grandWebm : d.grandMp4;
+      else video.src = (peutWebm && d.webm) ? d.webm : d.mp4;                                 // ordinateur : version 1080p
       video.addEventListener('canplay', () => { video.classList.add('joue'); const p = video.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
       video.load();
     };

@@ -9,7 +9,7 @@
 - Output: vertical clips (over one minute for TikTok, under one minute for YouTube Shorts), captions and hashtags, in French and English.
 - TikTok: official Login Kit and Content Posting API; clips arrive as drafts in the creator's TikTok inbox.
 - Availability: early access, by request. A done-for-you "clips on demand" service is also offered, on quote.
-- Publisher: Custom Palace. Contact: iragoloubka@gmail.com
+- Publisher: Custom Palace. Contact: contact@usineaclips.com
 
 ## Pages
 - [Home (English)](https://usineaclips.com/): product overview, features, TikTok integration, FAQ
